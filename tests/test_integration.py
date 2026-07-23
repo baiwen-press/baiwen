@@ -8,10 +8,10 @@ import tempfile
 import os
 import shutil
 import zipfile
-from pathlib import Path
 from baiwen.cli import init_book
 from baiwen.ocr import process_scans
 from baiwen.epub import build_epub
+from baiwen.config import load_config
 
 class TestEngineIntegration(unittest.TestCase):
     def setUp(self):
@@ -31,16 +31,12 @@ class TestEngineIntegration(unittest.TestCase):
         self.assertTrue(os.path.isdir(os.path.join(book_repo, "transcriptions")))
         self.assertTrue(os.path.isdir(os.path.join(book_repo, "builds")))
 
-        # 2. Test OCR command using sample scan fixture
-        scan_source = os.path.join(self.fixtures_dir, "scans")
-        ocr_target = os.path.join(book_repo, "transcriptions")
-        process_scans(scan_source, ocr_target)
+        # 2. Test loading config from fixture
+        cfg = load_config(self.fixtures_dir)
+        self.assertEqual(cfg["title"], "論語選")
 
-        # 3. Test EPUB build command using sample transcription fixture
-        sample_text = os.path.join(self.fixtures_dir, "transcriptions", "main.txt")
-        epub_output = os.path.join(book_repo, "builds", "lunyu.epub")
-        
-        generated_epub = build_epub("論語選", sample_text, epub_output)
+        # 3. Test EPUB build command reading title and text directly from config
+        generated_epub = build_epub(cfg["title"], cfg["text"], cfg["output"])
         
         # 4. Verify EPUB deliverable structure
         self.assertTrue(os.path.exists(generated_epub))

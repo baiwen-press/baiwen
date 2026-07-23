@@ -9,7 +9,7 @@
 
 **Baiwen Press (白文書局)** produces authentic vertical-layout e-ink publications of classical Chinese texts (*Baiwen*, 白文).
 
-The `baiwen` repository serves strictly as the **Engine & Tooling Suite**. It provides CLI commands, vertical layout CSS templates, OCR transformation pipelines, and EPUB packaging utilities. **Individual book projects** (e.g. `baiwen-press/shiji`, `baiwen-press/lunyu`) exist as separate repositories that invoke `baiwen` CLI tools to build their deliverables.
+The `baiwen` repository serves strictly as the **Engine & Tooling Suite**. It provides CLI commands, vertical layout CSS templates, OCR transformation pipelines, and EPUB packaging utilities. **Individual book projects** (e.g. `baiwen-press/shiji`, `baiwen-press/lunyu`) exist as separate repositories containing a `baiwen.toml` configuration file, invoking `baiwen` CLI tools to build their deliverables.
 
 ---
 
@@ -26,7 +26,26 @@ pip install -e .
 
 ---
 
-## 🚀 CLI Usage
+## 📖 Building & Previewing Sample Books (with Foliate)
+
+Every book repository defines its title and metadata in `baiwen.toml`. You can build a sample vertical EPUB ebook by pointing `baiwen build` to the book directory:
+
+### 1. Build Sample Book via CLI (Config-Driven)
+```bash
+# Build the sample book using its baiwen.toml configuration
+baiwen build tests/fixtures/sample_book
+```
+*(Generated EPUB deliverable will be saved at `tests/fixtures/sample_book/builds/sample_lunyu.epub`)*
+
+### 2. Inspect & Read with Foliate
+```bash
+# Open EPUB in Foliate
+foliate tests/fixtures/sample_book/builds/sample_lunyu.epub
+```
+
+---
+
+## 🚀 CLI Usage Commands
 
 ### 1. Initialize a New Book Repository Project
 ```bash
@@ -37,12 +56,16 @@ Creates a standardized book repository folder containing `scans/`, `transcriptio
 ### 2. Run Scan OCR Processing
 ```bash
 cd shiji
-baiwen ocr --scans ./scans --output ./transcriptions
+baiwen ocr
 ```
 
-### 3. Build Vertical EPUB Ebook
+### 3. Build Vertical EPUB Ebook (Reads `baiwen.toml`)
 ```bash
-baiwen build --title "史記" --text ./transcriptions/main.txt --output ./builds/shiji.epub
+# Run inside book directory
+baiwen build
+
+# Or pass path to book directory
+baiwen build /path/to/book_repo
 ```
 
 ---
@@ -56,11 +79,14 @@ baiwen/
 ├── src/                       # Baiwen CLI tool source code
 │   └── baiwen/
 │       ├── cli.py             # Main CLI entrypoint (`baiwen`)
+│       ├── config.py          # `baiwen.toml` configuration loader
 │       ├── cleaner.py         # Text normalization & punctuation remover
 │       ├── epub.py            # EPUB compilation engine
 │       └── ocr.py             # OCR scan processor
 ├── styles/                    # Global vertical grid CSS design system
 │   └── vertical_grid.css
+├── tests/                     # Unit and integration test suite
+│   └── fixtures/sample_book/  # Sample book project fixture with `baiwen.toml`
 └── pyproject.toml             # Python CLI package definition
 ```
 

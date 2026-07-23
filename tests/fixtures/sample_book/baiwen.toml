@@ -1,3 +1,5 @@
 title = "論語選"
 layout = "vertical-rl"
 language = "zh-Hant"
+text = "transcriptions/main.txt"
+output = "builds/sample_lunyu.epub"

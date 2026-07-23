@@ -7,6 +7,7 @@ import sys
 import os
 from baiwen.ocr import process_scans
 from baiwen.epub import build_epub
+from baiwen.config import load_config
 
 def init_book(repo_name: str):
     """Scaffold a new standalone book repository directory structure."""
@@ -19,7 +20,14 @@ def init_book(repo_name: str):
     
     config_file = os.path.join(repo_name, "baiwen.toml")
     with open(config_file, "w", encoding="utf-8") as f:
-        f.write(f'title = "{repo_name}"\nlayout = "vertical-rl"\nlanguage = "zh-Hant"\n')
+        title_name = os.path.basename(os.path.normpath(repo_name))
+        f.write(
+            f'title = "{title_name}"\n'
+            f'layout = "vertical-rl"\n'
+            f'language = "zh-Hant"\n'
+            f'text = "transcriptions/main.txt"\n'
+            f'output = "builds/{title_name}.epub"\n'
+        )
     print(f"  Created book config: {config_file}")
     print(f"[Baiwen Engine] Book repository '{repo_name}' scaffolded successfully.")
 
@@ -40,10 +48,11 @@ def main():
     ocr_parser.add_argument("--output", default="./transcriptions", help="Output directory for text transcriptions")
 
     # build
-    build_parser = subparsers.add_parser("build", help="Compile transcription text into vertical EPUB")
-    build_parser.add_argument("--title", required=True, help="Book title")
-    build_parser.add_argument("--text", default="./transcriptions/main.txt", help="Source text file")
-    build_parser.add_argument("--output", default="./builds/output.epub", help="Output EPUB path")
+    build_parser = subparsers.add_parser("build", help="Compile book project into vertical EPUB using baiwen.toml")
+    build_parser.add_argument("book_dir", nargs="?", default=".", help="Path to book project directory or baiwen.toml (default: current directory)")
+    build_parser.add_argument("--title", help="Override book title from config")
+    build_parser.add_argument("--text", help="Override source text file path")
+    build_parser.add_argument("--output", help="Override output EPUB path")
 
     args = parser.parse_args()
 
@@ -52,7 +61,11 @@ def main():
     elif args.command == "ocr":
         process_scans(args.scans, args.output)
     elif args.command == "build":
-        build_epub(args.title, args.text, args.output)
+        cfg = load_config(args.book_dir)
+        title = args.title or cfg.get("title")
+        text_path = args.text or cfg.get("text")
+        output_path = args.output or cfg.get("output")
+        build_epub(title, text_path, output_path)
     else:
         parser.print_help()
 
