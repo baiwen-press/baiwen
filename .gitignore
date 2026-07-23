@@ -21,13 +21,8 @@ wheels/
 .installed.cfg
 *.egg
 
-# Workspace raw assets & outputs
-workspace/raw_scans/*
-!workspace/raw_scans/.gitkeep
-workspace/transcriptions/*
-!workspace/transcriptions/.gitkeep
-workspace/outputs/*
-!workspace/outputs/.gitkeep
+# Build artifacts & sample EPUBs
+*.epub
 
 # IDEs & System
 .DS_Store

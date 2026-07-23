@@ -26,7 +26,27 @@ pip install -e .
 
 ---
 
-## 🚀 CLI Usage
+## 📖 Building & Previewing Sample Books (with Foliate)
+
+You can build a sample vertical EPUB ebook using the fixture text included in the engine repository and inspect it immediately with **[Foliate](https://johnfactotum.github.io/foliate/)** (or any EPUB reader):
+
+### 1. Build Sample Book via CLI
+```bash
+# Build the sample "論語選" vertical EPUB
+baiwen build --title "論語選" --text tests/fixtures/sample_book/transcriptions/main.txt --output sample_lunyu.epub
+```
+
+### 2. Inspect & Read with Foliate
+```bash
+# Open EPUB in Foliate
+foliate sample_lunyu.epub
+```
+
+*Foliate natively supports CSS vertical writing mode (`writing-mode: vertical-rl`) and right-to-left page progression (`page-progression-direction="rtl"`), rendering the unpunctuated classical text in authentic vertical format.*
+
+---
+
+## 🚀 CLI Usage Commands
 
 ### 1. Initialize a New Book Repository Project
 ```bash
@@ -61,6 +81,8 @@ baiwen/
 │       └── ocr.py             # OCR scan processor
 ├── styles/                    # Global vertical grid CSS design system
 │   └── vertical_grid.css
+├── tests/                     # Unit and integration test suite
+│   └── fixtures/sample_book/  # Sample book project fixture for testing
 └── pyproject.toml             # Python CLI package definition
 ```
 
