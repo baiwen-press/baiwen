@@ -1,64 +1,77 @@
-# Baiwen Press (白文書局) — Engine
+# Baiwen Press Engine (`baiwen`)
 
-> **Reviving authentic, vertical-layout, unpunctuated classical Chinese texts for modern e-ink reading environments.**
-
----
-
-## 📜 Manifesto (宣言)
-
-**Baiwen Press (白文書局)** was founded on a simple yet uncompromising principle: classical Chinese literature should be experienced in its original, uninterrupted form.
-
-For centuries, ancient texts were written and read vertically, without modern punctuation or Westernized formatting conventions. The unpunctuated text (*Baiwen*, 白文) invites deep engagement, requiring the reader to grasp rhythm, sentence pauses (*Judou*, 句讀), and semantic context naturally.
-
-Modern e-ink readers offer an unprecedented medium for digital typography. However, existing digital editions often impose horizontal reflow, modern simplified punctuation, or inadequate layout templates. **Baiwen Press** bridges this divide by engineering specialized tooling to scan, transcribe, format, and publish classical Chinese texts into beautifully rendered vertical EPUBs optimized for e-ink devices (Kindle, Kobo, Boox, etc.).
+> **Core Engine & CLI Tooling Suite for Baiwen Press (白文書局)**  
+> *Reviving authentic, vertical-layout, unpunctuated classical Chinese texts for modern e-ink reading environments.*
 
 ---
 
-## 🏗️ Repository Architecture
+## 📜 Manifesto & Architecture
 
-This repository (`baiwen`) serves as the core processing engine and production workflow for all Baiwen Press titles.
+**Baiwen Press (白文書局)** produces authentic vertical-layout e-ink publications of classical Chinese texts (*Baiwen*, 白文).
+
+The `baiwen` repository serves strictly as the **Engine & Tooling Suite**. It provides CLI commands, vertical layout CSS templates, OCR transformation pipelines, and EPUB packaging utilities. **Individual book projects** (e.g. `baiwen-press/shiji`, `baiwen-press/lunyu`) exist as separate repositories that invoke `baiwen` CLI tools to build their deliverables.
+
+---
+
+## ⚙️ Installation & Tooling
+
+```bash
+# Clone engine repository
+git clone https://github.com/baiwen-press/baiwen.git
+cd baiwen
+
+# Install in editable mode
+pip install -e .
+```
+
+---
+
+## 🚀 CLI Usage
+
+### 1. Initialize a New Book Repository Project
+```bash
+baiwen init-book shiji
+```
+Creates a standardized book repository folder containing `scans/`, `transcriptions/`, `builds/`, and `baiwen.toml`.
+
+### 2. Run Scan OCR Processing
+```bash
+cd shiji
+baiwen ocr --scans ./scans --output ./transcriptions
+```
+
+### 3. Build Vertical EPUB Ebook
+```bash
+baiwen build --title "史記" --text ./transcriptions/main.txt --output ./builds/shiji.epub
+```
+
+---
+
+## 📁 Repository Structure
 
 ```
 baiwen/
-├── docs/                      # Technical documentation & standardized publication prefaces
+├── docs/                      # Technical documentation & standardized prefaces
 │   └── technical_preface_draft.md
-├── src/                       # Core engine scripts & utilities
-│   ├── ocr/                   # Optical character recognition & scan processing
-│   ├── epub/                  # EPUB compilation & container building tools
-│   └── utils/                 # Text normalization & vertical grid utilities
-├── styles/                    # Global CSS design system for vertical grid typography
+├── src/                       # Baiwen CLI tool source code
+│   └── baiwen/
+│       ├── cli.py             # Main CLI entrypoint (`baiwen`)
+│       ├── cleaner.py         # Text normalization & punctuation remover
+│       ├── epub.py            # EPUB compilation engine
+│       └── ocr.py             # OCR scan processor
+├── styles/                    # Global vertical grid CSS design system
 │   └── vertical_grid.css
-└── workspace/                 # Local production workspace (git-ignored raw assets & builds)
-    ├── raw_scans/             # Sourced high-resolution book page scans
-    ├── transcriptions/        # Transcribed & OCR-processed text files
-    └── outputs/               # Compiled vertical EPUB deliverables
+└── pyproject.toml             # Python CLI package definition
 ```
 
 ---
 
-## ⚙️ Core Pipeline Overview
+## 🛡️ Contributing & Development Workflow
 
-1. **Source Acquisition (`workspace/raw_scans/`)**
-   High-resolution digital scans are acquired from historical archives, libraries, and woodblock prints (*Keben*, 刻本).
-
-2. **OCR & Transcription (`src/ocr/` -> `workspace/transcriptions/`)**
-   Automated vision models perform vertical layout analysis and line-by-line character recognition, producing clean unpunctuated text.
-
-3. **Vertical Grid Rendering (`styles/vertical_grid.css`)**
-   Custom typography engine applies CSS vertical writing modes (`writing-mode: vertical-rl`) with strict character grid alignment tailored to e-ink screen refresh dynamics and hardware rendering capabilities.
-
-4. **EPUB Packaging (`src/epub/` -> `workspace/outputs/`)**
-   Packaging engine compiles standardized EPUB3 containers ready for distribution to e-reader devices.
+All contributions and updates to the `baiwen` engine repository must be submitted via **Pull Requests**. Direct commits to `main` are restricted via GitHub branch protection rules.
 
 ---
 
-## 📖 Standardized Note on the Text
+## 📄 License
 
-Every volume published by Baiwen Press includes a standardized "Note on the Text" (*出版說明*). A draft outline of this note can be reviewed at [`docs/technical_preface_draft.md`](docs/technical_preface_draft.md).
-
----
-
-## 🛡️ License & Standards
-
-All tooling and documentation in this engine repository are licensed under the MIT License.
-Text sourcing and digitizations adhere to public domain and open culture preservation principles.
+MIT License © Baiwen Press.

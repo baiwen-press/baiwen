@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baiwen"
+version = "0.1.0"
+description = "Engine & CLI tooling for Baiwen Press (白文書局) vertical-layout e-ink book production."
+readme = "README.md"
+authors = [
+    { name = "Baiwen Press", email = "info@baiwenpress.org" }
+]
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Text Processing :: Markup",
+    "Topic :: Software Development :: Build Tools"
+]
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+baiwen = "baiwen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
